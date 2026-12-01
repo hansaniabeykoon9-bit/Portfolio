@@ -1,265 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hansani Abeykoon's Data Science and Machine Learning learning portfolio.">
   <title>Hansani Abeykoon | Machine Learning Portfolio</title>
-
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --navy: #14243a;
+      --navy-soft: #203650;
+      --teal: #73d4bd;
+      --ink: #1e2a3a;
+      --muted: #637187;
+      --paper: #f5f7fb;
+      --white: #ffffff;
+      --line: #e3e9f1;
     }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: Arial, sans-serif;
-      background: #f6f8fc;
-      color: #202b3c;
-      line-height: 1.7;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
     }
-
-    header {
-      background: #15243b;
-      color: white;
-      padding: 65px 8%;
+    a { color: inherit; }
+    .hero {
+      color: var(--white);
+      background: radial-gradient(circle at 85% 15%, #31516a 0, transparent 32%), linear-gradient(135deg, #14243a, #203650);
+      padding: 26px max(6vw, 22px) 76px;
     }
-
-    nav {
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto 76px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 65px;
     }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(34px, 6vw, 54px);
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      color: #d5dfef;
-      font-size: 17px;
-    }
-
-    .tag {
+    .brand { font-weight: 800; letter-spacing: .11em; font-size: .86rem; }
+    .nav-links { display: flex; gap: 21px; flex-wrap: wrap; }
+    .nav-links a { color: #dbe6f2; text-decoration: none; font-size: .9rem; }
+    .nav-links a:hover { color: var(--teal); }
+    .hero-inner { max-width: 1100px; margin: auto; }
+    .eyebrow {
       display: inline-block;
-      background: #294566;
-      color: #dcecff;
-      padding: 7px 15px;
-      border-radius: 20px;
-      margin-bottom: 18px;
-      font-size: 13px;
+      padding: 7px 13px;
+      border: 1px solid #4a6a80;
+      border-radius: 999px;
+      color: #b9f1e3;
+      font-size: .76rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
     }
-
-    .button {
-      display: inline-block;
-      background: #78d6bd;
-      color: #15243b;
-      padding: 12px 22px;
-      border-radius: 7px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 25px;
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.08; margin: 22px 0 16px; letter-spacing: -.045em; }
+    .hero p { max-width: 680px; font-size: 1.1rem; color: #d4dfeb; margin: 0; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-block; padding: 11px 17px; border-radius: 9px; text-decoration: none; font-weight: 700; font-size: .92rem; }
+    .btn-primary { background: var(--teal); color: #10283a; }
+    .btn-outline { border: 1px solid #7891a7; color: white; }
+    main { max-width: 1100px; margin: auto; padding: 54px 22px 70px; }
+    section { margin-bottom: 54px; scroll-margin-top: 24px; }
+    .section-kicker { color: #258978; text-transform: uppercase; font-size: .74rem; font-weight: 800; letter-spacing: .15em; }
+    h2 { color: var(--navy); font-size: clamp(1.65rem, 3vw, 2.2rem); margin: 5px 0 18px; letter-spacing: -.025em; }
+    .intro { color: var(--muted); max-width: 780px; }
+    .panel, .course, .skill, .project {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 8px 28px rgba(22, 42, 66, .045);
     }
-
-    main {
-      max-width: 1050px;
-      margin: auto;
-      padding: 45px 22px;
-    }
-
-    section {
-      margin-bottom: 48px;
-    }
-
-    h2 {
-      font-size: 26px;
-      color: #15243b;
-      margin-bottom: 18px;
-    }
-
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 13px;
-      border: 1px solid #e4e9f1;
-      margin-bottom: 17px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .skill {
-      background: white;
-      border: 1px solid #e4e9f1;
-      border-radius: 10px;
-      padding: 18px;
-    }
-
-    .muted {
-      color: #65748a;
-      font-size: 14px;
-    }
-
-    .links a {
-      color: #176c72;
-      text-decoration: none;
-      font-weight: bold;
-      margin-right: 18px;
-    }
-
-    footer {
-      text-align: center;
-      background: #15243b;
-      color: #d5dfef;
-      padding: 25px;
-      font-size: 14px;
+    .panel { padding: 25px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+    .course { padding: 22px; display: flex; flex-direction: column; min-height: 190px; }
+    .course-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px; }
+    .platform { color: var(--muted); font-size: .78rem; font-weight: 650; }
+    .status { color: #16715c; background: #e7f7f1; border-radius: 999px; padding: 4px 9px; font-size: .72rem; font-weight: 800; white-space: nowrap; }
+    .course h3, .project h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.05rem; line-height: 1.4; }
+    .course p, .project p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .course small { color: #7c899a; margin-top: auto; padding-top: 15px; font-size: .76rem; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .skill { padding: 16px; font-weight: 700; color: #29435d; }
+    .project { padding: 23px; }
+    .project + .project { margin-top: 14px; }
+    .tag { display: inline-block; background: #edf4f7; color: #31576a; border-radius: 999px; padding: 4px 9px; font-size: .73rem; margin: 12px 5px 0 0; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 17px; }
+    .contact-links a { color: #176d68; font-weight: 750; text-decoration: none; }
+    footer { padding: 24px; text-align: center; background: var(--navy); color: #cbd7e4; font-size: .85rem; }
+    @media (max-width: 680px) {
+      .nav { margin-bottom: 54px; }
+      .grid, .skill-grid { grid-template-columns: 1fr; }
+      .hero { padding-bottom: 58px; }
     }
   </style>
 </head>
-
 <body>
-
-<header>
-  <nav>
-    <strong>HANSANI ABEEK OON</strong>
-    <div>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#learning">Learning</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-
-  <div class="hero">
-    <span class="tag">DATA SCIENCE | MACHINE LEARNING</span>
-    <h1>Hi, I'm Hansani Abeykoon.</h1>
-    <p>
-      An aspiring Machine Learning Engineer with an interest in
-      developing intelligent applications and exploring the potential
-      of artificial intelligence.
-    </p>
-    <a class="button" href="#projects">Explore My Work</a>
-  </div>
-</header>
-
-<main>
-
-  <section id="about">
-    <h2>About Me</h2>
-    <div class="card">
-      <p>
-        I am a Data Science undergraduate building my knowledge
-        of machine learning, deep learning and software technologies.
-        I am particularly interested in creating intelligent solutions
-        through data-driven approaches.
-      </p>
-      <br>
-      <p>
-        My professional development focuses on Python programming,
-        machine learning frameworks, model development, deployment
-        and responsible artificial intelligence. I aim to continue
-        strengthening my technical abilities through practical
-        learning and project development.
-      </p>
-    </div>
-  </section>
-
-  <section id="skills">
-    <h2>Technical Skills & Tools</h2>
-    <div class="grid">
-      <div class="skill">
-        <strong>Programming</strong>
-        <p class="muted">Python and SQL</p>
+  <header class="hero">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">HANSANI ABEYKOON</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Practical work</a>
+        <a href="#contact">Contact</a>
       </div>
-      <div class="skill">
-        <strong>Machine Learning</strong>
-        <p class="muted">Scikit-learn and model evaluation</p>
-      </div>
-      <div class="skill">
-        <strong>Deep Learning</strong>
-        <p class="muted">TensorFlow and neural networks</p>
-      </div>
-      <div class="skill">
-        <strong>Data Science</strong>
-        <p class="muted">Pandas and NumPy</p>
-      </div>
-      <div class="skill">
-        <strong>Development Tools</strong>
-        <p class="muted">Google Colab and GitHub</p>
-      </div>
-      <div class="skill">
-        <strong>AI Practices</strong>
-        <p class="muted">Responsible AI and MLOps fundamentals</p>
+    </nav>
+    <div class="hero-inner">
+      <span class="eyebrow">Data Science · Machine Learning</span>
+      <h1>Learning to build<br>intelligent solutions.</h1>
+      <p>I'm Hansani Abeykoon, a Data Science undergraduate developing my knowledge of machine learning, deep learning, MLOps and responsible AI.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#courses">View my courses</a>
+        <a class="btn btn-outline" href="https://github.com/hansaniabeykoon9-bit" target="_blank" rel="noopener">GitHub profile</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section id="learning">
-    <h2>Professional Development</h2>
-    <div class="card">
-      <ul>
-        <li>TensorFlow-related professional courses</li>
-        <li>Responsible AI: Principles and Practical Applications</li>
-        <li>MLOps Essentials: Model Deployment and Monitoring</li>
-        <li>Advanced AI Governance: Operationalizing AI Controls and Continuous Monitoring</li>
-      </ul>
-    </div>
-  </section>
+  <main>
+    <section id="about">
+      <div class="section-kicker">Introduction</div>
+      <h2>About me</h2>
+      <div class="panel">
+        <p class="intro">I am a Data Science undergraduate with a career interest in Machine Learning Engineering. I am building my technical foundation through academic study and professional learning, with a focus on Python, machine learning frameworks, model development and the responsible use of artificial intelligence.</p>
+        <p class="intro">This portfolio brings together my completed professional courses, developing technical skills and practical learning activities. I will continue updating it as I complete further work.</p>
+      </div>
+    </section>
 
-  <section id="projects">
-    <h2>Projects & Practical Learning</h2>
-    <div class="card">
-      <h3>Machine Learning with Python</h3>
-      <p class="muted">Practical learning portfolio</p>
-      <p>
-        Exploring dataset preparation, model training, regression
-        algorithms and model evaluation using Python and Scikit-learn.
-        Project documentation and results will be added as the work
-        is completed.
-      </p>
-    </div>
-    <div class="card">
-      <h3>More Projects Coming Soon</h3>
-      <p>
-        This portfolio will be updated with additional machine
-        learning and data science projects as I develop them.
-      </p>
-    </div>
-  </section>
+    <section id="courses">
+      <div class="section-kicker">Professional learning</div>
+      <h2>Courses & certifications</h2>
+      <p class="intro">Selected professional learning completed through LinkedIn Learning. Certificate files can be added to each course card as supporting evidence.</p>
+      <div class="grid" style="margin-top:20px">
+        <article class="course">
+          <div class="course-top"><span class="platform">LinkedIn Learning · TensorFlow</span><span class="status">Completed</span></div>
+          <h3>TensorFlow: Practical Skills in Constructing, Training, and Optimizing Models</h3>
+          <p>Learning focus: constructing, training and optimising machine learning models.</p>
+          <small>Completed course · Add certificate link when uploaded</small>
+        </article>
+        <article class="course">
+          <div class="course-top"><span class="platform">LinkedIn Learning · TensorFlow</span><span class="status">Completed</span></div>
+          <h3>TensorFlow: Neural Networks and Working with Tables</h3>
+          <p>Learning focus: neural network concepts and working with structured, tabular data.</p>
+          <small>Completed course · Add certificate link when uploaded</small>
+        </article>
+        <article class="course">
+          <div class="course-top"><span class="platform">LinkedIn Learning · TensorFlow</span><span class="status">Completed</span></div>
+          <h3>TensorFlow: Working with NLP</h3>
+          <p>Learning focus: introductory natural language processing concepts using TensorFlow.</p>
+          <small>Completed course · Add certificate link when uploaded</small>
+        </article>
+        <article class="course">
+          <div class="course-top"><span class="platform">LinkedIn Learning · 1 hr 24 min</span><span class="status">Completed</span></div>
+          <h3>MLOps Essentials: Model Deployment and Monitoring</h3>
+          <p>Learning focus: model deployment, monitoring and machine learning lifecycle practices.</p>
+          <small>Completed 30 November 2026 · Add certificate link when uploaded</small>
+        </article>
+        <article class="course">
+          <div class="course-top"><span class="platform">LinkedIn Learning · 1 hr 17 min</span><span class="status">Completed</span></div>
+          <h3>Responsible AI: Principles and Practical Applications</h3>
+          <p>Learning focus: responsible AI principles and practical ethical considerations.</p>
+          <small>Completed 30 November 2026 · Add certificate link when uploaded</small>
+        </article>
+        <article class="course">
+          <div class="course-top"><span class="platform">LinkedIn Learning · 27 min</span><span class="status">Completed</span></div>
+          <h3>Advanced AI Governance: Operationalizing AI Controls and Continuous Monitoring</h3>
+          <p>Learning focus: AI governance, operational controls and continuous monitoring.</p>
+          <small>Completed 1 December 2026 · Add certificate link when uploaded</small>
+        </article>
+      </div>
+    </section>
 
-  <section id="contact">
-    <h2>Let's Connect</h2>
-    <div class="card links">
-      <a href="https://github.com/hansaniabeykoon9-bit"
-         target="_blank">GitHub Profile</a>
+    <section id="skills">
+      <div class="section-kicker">Technical toolkit</div>
+      <h2>Skills I'm developing</h2>
+      <div class="skill-grid">
+        <div class="skill">Python programming</div>
+        <div class="skill">TensorFlow fundamentals</div>
+        <div class="skill">Machine learning concepts</div>
+        <div class="skill">Pandas & NumPy</div>
+        <div class="skill">Scikit-learn fundamentals</div>
+        <div class="skill">Responsible AI awareness</div>
+        <div class="skill">MLOps fundamentals</div>
+        <div class="skill">Google Colab</div>
+        <div class="skill">Data preparation</div>
+      </div>
+    </section>
 
-      <a href="https://www.linkedin.com/in/hansani-abeykoon-6218573bb"
-         target="_blank">LinkedIn</a>
-    </div>
-  </section>
+    <section id="projects">
+      <div class="section-kicker">Hands-on development</div>
+      <h2>Practical learning & projects</h2>
+      <article class="project">
+        <h3>First Machine Learning Model with Python</h3>
+        <p>Planned practical exercise using Python and Scikit-learn to explore dataset preparation, regression models, predictions and model evaluation. The notebook and results will be linked here after the exercise is completed and checked.</p>
+        <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Google Colab</span>
+      </article>
+    </section>
 
-</main>
+    <section id="contact">
+      <div class="section-kicker">Get in touch</div>
+      <h2>Connect with me</h2>
+      <div class="panel">
+        <p class="intro">You can explore my repositories and follow my learning progress through GitHub. My LinkedIn profile can be added here when the public profile URL is confirmed.</p>
+        <div class="contact-links">
+          <a href="https://github.com/hansaniabeykoon9-bit" target="_blank" rel="noopener">GitHub profile ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<footer>
-  © 2026 Hansani Abeykoon | Machine Learning Portfolio
-</footer>
-
+  <footer>© 2026 Hansani Abeykoon · Learning, building and growing in Data Science & Machine Learning.</footer>
 </body>
 </html>
